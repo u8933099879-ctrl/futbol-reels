@@ -23,8 +23,8 @@ jobs:
       - name: Ejecutar animacion
         run: |
           python generar_video.py
-          ffmpeg -i reel_futbol.mp4 -vcodec libx264 -pix_fmt yuv420p reel_final.mp4
-
+          ffmpeg -y -i reel_futbol.mp4 -vcodec libx264 -pix_fmt yuv420p reel_final.mp4
+          
       - name: Guardar video en el repositorio
         run: |
           git config --global user.name "Bot Futbol"

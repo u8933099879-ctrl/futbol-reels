@@ -1,0 +1,35 @@
+name: Generar Reel Futbol
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar Python y librerias
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Instalar OpenCV y FFmpeg
+        run: |
+          pip install opencv-python-headless numpy
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Ejecutar animacion
+        run: |
+          python generar_video.py
+          ffmpeg -i reel_futbol.mp4 -vcodec libx264 -pix_fmt yuv420p reel_final.mp4
+
+      - name: Guardar video en el repositorio
+        run: |
+          git config --global user.name "Bot Futbol"
+          git config --global user.email "bot@futbol.com"
+          git add reel_final.mp4
+          git commit -m "Nuevo reel generado"
+          git push
+
